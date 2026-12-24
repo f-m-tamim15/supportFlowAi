@@ -3,6 +3,10 @@
 An AI-powered customer support chat application built with React, TypeScript, Supabase, and Google Gemini.
 
 **Live Demo:** https://support-flow-ai-nine.vercel.app/
+## Project Links
+
+- **Live Demo:** https://support-flow-ai-nine.vercel.app/
+- **GitHub Repository:** https://github.com/f-m-tamim15/supportFlowAi
 
 ## Features
 
