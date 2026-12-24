@@ -1,75 +1,106 @@
-# React + TypeScript + Vite
+# SupportFlow AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered customer support chat application built with React, TypeScript, Supabase, and Google Gemini.
 
-Currently, two official plugins are available:
+**Live Demo:** https://support-flow-ai-nine.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- User authentication and account management
+- AI-powered conversations using Google Gemini
+- Create and manage multiple conversations
+- Rename and delete conversations
+- Persistent message history
+- Supabase PostgreSQL database
+- Row Level Security (RLS)
+- Supabase Edge Functions
+- Loading indicators and error handling
+- Responsive chat interface
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+**Frontend**
+- React
+- TypeScript
+- Vite
+- CSS
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Backend and Database**
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Supabase Edge Functions
+- Row Level Security
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**AI Integration**
+- Google Gemini API
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Deployment**
+- Vercel
+- GitHub
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Architecture
 
+1. React frontend handles the chat interface and authentication.
+2. Supabase Authentication manages user sessions.
+3. PostgreSQL stores conversations and messages.
+4. Row Level Security protects user-owned data.
+5. Supabase Edge Functions authenticate requests and communicate with Google Gemini.
+6. AI responses are stored in the database and displayed in the frontend.
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/f-m-tamim15/supportFlowAi.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Enter the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd supportFlowAi
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+```
+
+## Security
+
+- Supabase Row Level Security protects user data.
+- AI API credentials are stored in Supabase Edge Function secrets.
+- Service-role credentials are never exposed in frontend code.
+
+## Developer
+
+**F M Tamim**
+
+GitHub: https://github.com/f-m-tamim15
+
+LinkedIn: https://linkedin.com/in/f-m-tamim-35685b220/
+
+---
+
+Built as a full-stack AI application to explore authentication, database security, serverless functions, and LLM integration.
